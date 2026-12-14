@@ -51,15 +51,8 @@
       mode=dark()?'light':'dark';set('theme',mode);root.dataset.mode=mode;paintNav();
     });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintNav);
-    // carry language and theme across pages even where storage is blocked
-    document.addEventListener('click',e=>{
-      const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
-      const h=a.getAttribute('href');if(!/^(index|case)\.html/.test(h))return;
-      const u=new URL(h,location.href);
-      if(lang==='zh')u.searchParams.set('lang','zh');else u.searchParams.delete('lang');
-      if(mode)u.searchParams.set('theme',mode);
-      a.href=u.pathname.split('/').pop()+u.search+u.hash;
-    },true);
+    // tidy URL: drop old ?theme= / ?lang= params and a bare trailing #
+    try{if(location.search||location.href.endsWith('#'))history.replaceState(null,'',location.pathname.replace(/index\.html$/,'')+(location.hash.length>1?location.hash:''))}catch(e){}
     paintNav();
   });
 })();
