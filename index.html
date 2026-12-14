@@ -40,7 +40,7 @@ nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:5;displa
 nav .me{margin-right:auto;font-weight:500}
 nav a:not(.me):not(.cta){color:var(--mute)}nav a:hover{color:var(--ink)}
 nav .cta{background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:99px}
-.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px}
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .hero h1{font-size:clamp(76px,15vw,220px);letter-spacing:.015em;word-spacing:.04em;font-kerning:none;font-feature-settings:"kern" 0;line-height:.85;margin-top:28px}
 .hero .sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(48px,7vw,112px);margin-top:clamp(40px,5vw,72px);font-size:clamp(18px,1.7vw,22px);line-height:1.35}
@@ -93,7 +93,7 @@ p,li,figcaption,.cards span,.idx .d{text-wrap:pretty;hyphens:manual}h1,h2,h3,h4{
 <header class="band hero" style="padding-top:120px"><div class="g">
   <div class="lab" data-k="role"></div>
   <div class="body">
-    <span class="chip"><i></i><span data-k="chip"></span></span>
+    <span class="chips"><span class="chip"><i></i><span data-k="chip"></span></span><span class="chip"><i></i><span data-k="chip2"></span></span></span>
     <h1>Lois Yi</h1>
     <div class="sub"><p data-k="sub1"></p><p data-k="sub2"></p></div>
   </div>
@@ -127,7 +127,7 @@ p,li,figcaption,.cards span,.idx .d{text-wrap:pretty;hyphens:manual}h1,h2,h3,h4{
 {
 const L={
  role:['Multidisciplinary designer','跨領域設計師'],
- chip:['Open to design roles in Adelaide &amp;<br class="mbr"> freelance projects anywhere','正在尋找阿德雷德的工業設計職位'],
+ chip:['Open to design roles in Adelaide','正在尋找阿德雷德的工業設計職位'],chip2:['Freelance projects anywhere','接案不限地區'],
  sub1:['Multidisciplinary designer working across industrial design, interactive prototypes and brand identity. I take ideas from research and sketches to renders, working models and production-ready design.','跨領域設計師，工作橫跨工業設計、互動原型與品牌識別。我把想法從研究和草圖，一路發展成渲染圖、可實際運作的模型，以及可量產的設計。'],
  sub2:['From consumer electronics to design research,<br> now based in Adelaide, AU.','在台北做消費性電子產品，在 RMIT 做設計研究，現在於阿德雷德從事產品與品牌設計。'],
  selected:['Selected work','精選作品'],
