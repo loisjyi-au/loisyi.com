@@ -21,6 +21,12 @@
     ui(k){return UI[lang][k]},
     onLang:[]
   };
+  window.SITE.nohy=function(root){
+    const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/\S-\S/.test(n.nodeValue)&&!(n.parentNode.closest&&n.parentNode.closest('.nw,script,style,a.chip'))?1:3});
+    const ns=[];while(w.nextNode())ns.push(w.currentNode);
+    ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\S+-\S+)/).forEach((t,i)=>{if(!t)return;if(i%2){const s=document.createElement('span');s.className='nw';s.style.whiteSpace='nowrap';s.textContent=t;f.appendChild(s)}else f.appendChild(document.createTextNode(t))});n.parentNode.replaceChild(f,n)});
+  };
+
 
   const dark=()=>mode?mode==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
   const sun='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';

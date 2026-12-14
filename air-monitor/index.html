@@ -105,6 +105,7 @@ function show(keep){
   </div></section>
   <section class="band" style="padding-top:0"><div class="g gal">${first}${gal}</div></section>
   <section class="band" style="padding-top:0"><div class="g"><a class="next" href="${nx.s}/"><div><span class="k">${L.next}</span><h2>${esc(nx.t)}</h2></div><span class="k">${esc(nx.d)}</span></a></div></section>`;
+  SITE.nohy&&SITE.nohy(document.getElementById('page'));
   if(!keep)scrollTo(0,0);
 }
 show();SITE.onLang.push(()=>show(true));
