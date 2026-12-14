@@ -85,7 +85,7 @@ footer .row a{color:var(--ink);border-bottom:1px solid var(--acc)}
 @media(hover:none){.idx .pv{max-height:none}}
 @media(prefers-reduced-motion:reduce){.idx .pv{transition:none}}
 p,li,figcaption,.cards span,.idx .d{text-wrap:pretty;hyphens:manual}h1,h2,h3,h4{text-wrap:balance}
-@media(hover:none){.cards .ho{background:var(--acc);color:#fff}.cards .ho span{color:rgba(255,255,255,.82)}.cards .ht{background:var(--teal);color:#141414}.cards .ht span{color:rgba(20,20,20,.7)}.cards .hw{background:#fff;color:#141414}.cards .hw span{color:#6b6a66}}
+@media(hover:none){.cards .ho.on{background:var(--acc);color:#fff}.cards .ho.on span{color:rgba(255,255,255,.82)}.cards .ht.on{background:var(--teal);color:#141414}.cards .ht.on span{color:rgba(20,20,20,.7)}.cards .hw.on{background:#fff;color:#141414}.cards .hw.on span{color:#6b6a66}.cards .on .lg{opacity:1}}
 .mbr{display:none}@media(max-width:520px){.mbr{display:inline}}</style>
 </head>
 <body>
@@ -168,7 +168,7 @@ function render(){setTimeout(()=>SITE.nohy&&SITE.nohy(),0);
 }
 render();SITE.onLang.push(render);SITE.nohy&&SITE.nohy();
 document.getElementById('cards').addEventListener('click',e=>{const c=e.target.closest('.hp');if(c&&matchMedia('(hover: none)').matches)c.classList.toggle('on')});
-if(matchMedia('(hover: none)').matches){let tk=0;const chk=()=>{tk=0;const m=innerHeight/2;document.querySelectorAll('#cards .hp').forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle('on',r.top<=m&&r.bottom>=m)})};const q=()=>{if(!tk)tk=requestAnimationFrame(chk)};addEventListener('scroll',q,{passive:true});document.addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);chk();SITE.onLang.push(()=>setTimeout(chk,0));}
+if(matchMedia('(hover: none)').matches){let tk=0;const chk=()=>{tk=0;const m=innerHeight/2;document.querySelectorAll('#cards>div').forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle('on',r.top<=m&&r.bottom>=m)})};const q=()=>{if(!tk)tk=requestAnimationFrame(chk)};addEventListener('scroll',q,{passive:true});document.addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);chk();SITE.onLang.push(()=>setTimeout(chk,0));}
 }
 </script>
 </body>
