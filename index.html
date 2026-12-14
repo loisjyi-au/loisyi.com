@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lois Yi, multidisciplinary designer in Adelaide, AU. Industrial design, prototyping and brand identity.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://loisyi.com/">
+<meta property="og:title" content="Lois Yi · Multidisciplinary designer">
+<meta property="og:description" content="Industrial design, prototyping and brand identity. Adelaide, AU.">
+<meta property="og:image" content="https://loisyi.com/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Lois Yi portfolio</title>
+<meta name="claude:search" content="Editorial-style homepage direction for a designer portfolio. A warm off-white page with a floating frosted-glass menu, on a twelve-column grid with small grey labels on the left, a huge name, project index rows that reveal an image, and rounded cards for awards and facts, like a printed portfolio or a pitch deck.">
+<script src="site.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#74cabb;color-scheme:light;--bg:#f8f7f4;--ink:#141414;--mute:#8b8a85;--line:#dedcd5;--card:#ecebe6;--acc:#e2412b;--navbg:rgba(255,255,255,.55);--navbd:rgba(255,255,255,.8)}
+@media(prefers-color-scheme:dark){:root:not([data-mode=light]){color-scheme:dark;--bg:#121211;--ink:#efeee9;--line:#2a2a28;--card:#1c1c1a;--navbg:rgba(30,30,28,.55);--navbd:rgba(255,255,255,.08)}}
+:root[data-mode=dark]{color-scheme:dark;--bg:#121211;--ink:#efeee9;--line:#2a2a28;--card:#1c1c1a;--navbg:rgba(30,30,28,.55);--navbd:rgba(255,255,255,.08)}
+nav .nb{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;height:34px;min-width:34px;padding:0 10px;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}nav .nb:hover{border-color:var(--ink)}nav #themeBtn{padding:0;margin-left:-8px}
+@media(max-width:520px){nav{gap:14px}nav #themeBtn{margin-left:-6px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.03em;line-height:1}
+.band{padding:clamp(72px,9vw,140px) max(4vw,16px)}
+.g{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px}
+.lab{grid-column:1/4;color:var(--mute);font-size:14px}
+.body{grid-column:4/13}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:24px;padding:8px 8px 8px 22px;border-radius:99px;width:min(680px,calc(100% - 32px));font-size:15px;background:var(--navbg);border:1px solid var(--navbd);box-shadow:0 8px 30px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+nav .me{margin-right:auto;font-weight:500}
+nav a:not(.me):not(.cta){color:var(--mute)}nav a:hover{color:var(--ink)}
+nav .cta{background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:99px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.hero h1{font-size:clamp(76px,15vw,220px);letter-spacing:-.02em;word-spacing:.04em;font-kerning:none;font-feature-settings:"kern" 0;line-height:.85;margin-top:28px}
+.hero .sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(48px,7vw,112px);margin-top:clamp(40px,5vw,72px);font-size:clamp(18px,1.7vw,22px);line-height:1.35}
+.hero .sub p{margin:0}.hero .sub p+p{color:var(--mute);font-size:.78em;line-height:1.45}
+.heroimg{margin-top:clamp(56px,7vw,104px);border-radius:18px;overflow:hidden;aspect-ratio:16/8}
+.heroimg img{width:100%;height:100%;object-fit:cover}
+h2{font-size:clamp(34px,4.2vw,56px)}
+.idx{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+.idx a{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr) 72px;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.idx .n{color:var(--mute);font-size:14px}
+.idx h3{font-size:clamp(22px,2.4vw,32px)}
+.idx .d{color:var(--mute);font-size:15px}
+.idx .y{font-size:14px;color:var(--mute);text-align:right;white-space:nowrap}
+.idx .pv{grid-column:2/-1;max-height:0;overflow:hidden;transition:max-height .5s ease}
+.idx .pv img{border-radius:12px;aspect-ratio:21/9;object-fit:cover;width:100%;margin-top:8px}
+.idx a:hover .pv,.idx a:focus-visible .pv{max-height:420px}
+.idx a:hover h3{color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.cards div{border-radius:18px;background:var(--card);padding:22px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.cards .k{background:#141414;color:#efeee9;grid-column:span 2}.cards .w2{grid-column:span 2}.cards .k1{grid-column:auto}.cards .ph{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .4s ease}.cards .bd{position:absolute;right:14px;bottom:14px;background:#fff;border-radius:10px;padding:8px 10px;display:flex}.cards .bd img{height:34px;width:auto}@media(hover:hover){.cards .hp:hover .ph{opacity:1}}.cards .hp.on .ph{opacity:1}@media(hover:none){.cards .hp{cursor:pointer}}.cards .cl{position:absolute;inset:0;border-radius:inherit}.cards .cl:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cards strong{font-weight:500;font-size:clamp(40px,4.6vw,64px);letter-spacing:-.04em;line-height:1}
+.cards span{font-size:14px;color:var(--mute)}
+.cards .k span{color:#a5a49e}
+.cards div{position:relative;overflow:hidden;transition:background .35s ease,color .35s ease}.cards div>*{transition:opacity .3s ease}
+.cards .lg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:28px;background:#fff;opacity:0;transition:opacity .35s ease}.cards .lg img{max-width:78%;max-height:60%;object-fit:contain}
+@media(hover:hover){.cards .ho:hover{background:var(--acc);color:#fff}.cards .ho:hover span{color:rgba(255,255,255,.82)}.cards .ht:hover{background:var(--teal);color:#141414}.cards .ht:hover span{color:rgba(20,20,20,.7)}.cards .hw:hover{background:#fff;color:#141414}.cards .hw:hover span{color:#6b6a66}.cards div:hover .lg{opacity:1}}
+.ab{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,3vw,40px);align-items:stretch}
+.ab img{border-radius:18px;width:100%;height:100%;min-height:360px;object-fit:cover;object-position:50% 30%}
+.ab p{font-size:clamp(20px,2vw,26px);line-height:1.3;margin:0 0 28px;max-width:30ch}
+.ab ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.ab li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ab li span{color:var(--mute)}
+.sklab{margin-top:clamp(48px,6vw,80px)}.sk{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);border-top:1px solid var(--line);padding-top:20px}.sk p{margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.6}
+@media(max-width:520px){.sk{grid-template-columns:1fr 1fr}}
+.abh{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:.02em;margin:0 0 10px}.ab ul+.abh{margin-top:24px}
+footer h2{font-size:clamp(52px,9vw,130px);letter-spacing:-.05em;line-height:.9}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:56px;font-size:15px;color:var(--mute)}
+footer .row a{color:var(--ink);border-bottom:1px solid var(--acc)}
+@media(max-width:860px){.lab{grid-column:1/-1;margin-bottom:16px}.body{grid-column:1/-1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ab{grid-template-columns:1fr}.ab img{max-width:340px;height:auto;min-height:0;aspect-ratio:4/5}.idx a{grid-template-columns:36px minmax(0,1fr) 72px}.idx .d{display:none}}
+@media(max-width:520px){.hero .sub{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.cards .k,.cards .w2{grid-column:auto}nav a[href='#work']{display:none}}
+@media(hover:none){.idx .pv{max-height:none}}
+@media(prefers-reduced-motion:reduce){.idx .pv{transition:none}}
+</style>
+</head>
+<body>
+<nav><a class="me" href="#">Lois Yi</a><a href="#work" data-ui="work">Work</a><a href="#about" data-ui="about">About</a><button type="button" class="nb" id="themeBtn"></button><a class="cta" href="#contact" data-ui="contact">Contact</a></nav>
+<header class="band hero" style="padding-top:120px"><div class="g">
+  <div class="lab" data-k="role"></div>
+  <div class="body">
+    <span class="chip"><i></i><span data-k="chip"></span></span>
+    <h1>Lois Yi</h1>
+    <div class="sub"><p data-k="sub1"></p><p data-k="sub2"></p></div>
+  </div>
+  <div class="heroimg" style="grid-column:1/-1"><img id="heroimg" src="img/hero.jpg" alt=""></div>
+</div></header>
+<section class="band" id="work" style="padding-top:0"><div class="g">
+  <div class="lab" data-k="selected"></div>
+  <div class="body"><h2 data-k="workh"></h2><ul class="idx" id="idx"></ul></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="g">
+  <div class="lab" data-k="recog"></div>
+  <div class="body"><div class="cards" id="cards"></div></div>
+</div></section>
+<section class="band" id="about" style="padding-top:0"><div class="g">
+  <div class="lab" data-k="about"></div>
+  <div class="body ab"><img id="me" src="img/lois.jpg" alt=""><div><p data-k="abp"></p><h4 class="abh" data-k="exp"></h4><ul id="xp"></ul><h4 class="abh" data-k="edu"></h4><ul id="ed"></ul></div></div>
+  <div class="lab sklab" data-k="cap"></div>
+  <div class="body sk">
+    <div><h4 class="abh" data-k="design"></h4><p data-k="designL"></p></div>
+    <div><h4 class="abh" data-k="proto"></h4><p data-k="protoL"></p></div>
+    <div><h4 class="abh" data-k="tools"></h4><p data-k="toolsL"></p></div>
+  </div>
+</div></section>
+<footer class="band" id="contact" style="padding-top:0"><div class="g">
+  <div class="lab" data-k="contact"></div>
+  <div class="body"><h2 data-k="cth"></h2><div class="row"><a href="mailto:lois.jyi@gmail.com">lois.jyi@gmail.com</a><a href="https://www.linkedin.com/in/lois-yi/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=s4Uq5L8AAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a><span data-k="loc"></span><span>© 2026</span></div></div>
+</div></footer>
+<script src="projects.js"></script>
+
+<script>
+{
+const L={
+ role:['Multidisciplinary designer','跨領域設計師'],
+ chip:['Open to design roles in Adelaide &amp; freelance projects anywhere','正在尋找阿德雷德的工業設計職位'],
+ sub1:['Multidisciplinary designer working across industrial design, interactive prototypes and brand identity. I take ideas from research and sketches to renders, working models and production-ready design.','跨領域設計師，工作橫跨工業設計、互動原型與品牌識別。我把想法從研究和草圖，一路發展成渲染圖、可實際運作的模型，以及可量產的設計。'],
+ sub2:['From consumer electronics to design research, now based in Adelaide, AU.','在台北做消費性電子產品，在 RMIT 做設計研究，現在於阿德雷德從事產品與品牌設計。'],
+ selected:['Selected work','精選作品'],
+ workh:['Product, research and brand','產品、研究與品牌'],
+ recog:['Recognition','獎項與成果'],
+ about:['About','關於我'],
+ abp:['Born in Taiwan, based in Adelaide. 15+ years across consumer electronics, design research and brand.','來自台灣，現居阿德雷德。超過 15 年的消費性電子、設計研究與品牌經驗。'],
+ exp:['Experience','經歷'],edu:['Education','學歷'],cap:['Capabilities','能力'],
+ design:['Design','設計'],proto:['Prototyping','原型製作'],tools:['Tools','工具'],
+ designL:['Industrial design<br>CMF<br>Sketching<br>Brand identity<br>Packaging','工業設計<br>CMF<br>手繪草圖<br>品牌識別<br>包裝設計'],
+ protoL:['3D printing<br>Electronics (Arduino, ESP32)<br>Model making','3D 列印<br>電子（Arduino、ESP32）<br>模型製作'],
+ toolsL:['Creo (PTC)<br>SolidWorks <span style="color:var(--mute)">(learning)</span><br>KeyShot<br>Adobe Suite<br>Affinity<br>Figma','Creo (PTC)<br>SolidWorks <span style="color:var(--mute)">（學習中）</span><br>KeyShot<br>Adobe Suite<br>Affinity<br>Figma'],
+ contact:['Contact','聯絡'],
+ cth:['Let’s make something real.','一起把想法做出來。'],
+ loc:['Adelaide, South Australia','南澳 阿德雷德'],
+ heroAlt:['Over-ear headphones in white and graphite, concept render','白色與石墨色的耳罩式耳機，概念渲染圖'],
+ meAlt:['Portrait of Lois Yi','Lois Yi 的照片']
+};
+const C=[
+ {n:'Good Design',t:'Award 2017 · Acer Air Monitor',c:'k',ph:'img/air-monitor/00.jpg',lg:'img/award-gooddesign.jpg',la:'Good Design Award 2017'},
+ {n:'9',t:'Research publications, 2020–26 ↗',c:'ho',url:'https://scholar.google.com/citations?user=s4Uq5L8AAAAJ'},
+ {n:'2008',t:'Designing products since',c:'k k1 ht'},
+ {n:'1',t:'Patent, CN and US · 2013',c:'hw w2'},
+ {n:'2019',t:'Premier’s Design Awards · ROOD',c:'w2',ph:'img/rood/01.jpg',lg:'img/award-pda.png',lh:56,la:'Premier’s Design Awards'}];
+const X=[['Freelance industrial and brand designer','自由接案工業與品牌設計師','2023–now','2023–至今'],['.01 Design, multidisciplinary designer','.01 Design，跨領域設計師','2022–23'],['RMIT University, research assistant','RMIT 大學，研究助理','2019–22'],['Wistron, senior product designer','緯創資通，資深產品設計師','2010–15'],['Frontpoint Design','Frontpoint Design','2008–10']];
+const E=[['RMIT University, Master of Design Innovation and Technology','RMIT 大學，設計創新與科技碩士','2017–18'],['Shih Chien University, BA Industrial Design','實踐大學，工業產品設計學系學士','2004–08']];
+const W=window.PROJECTS||[],Z=window.PROJECTS_ZH||{};
+function render(){
+  const zh=SITE.lang==='zh',i=zh?1:0;
+  document.querySelectorAll('[data-k]').forEach(el=>{el.innerHTML=L[el.dataset.k][i]});
+  document.getElementById('heroimg').alt=L.heroAlt[i];document.getElementById('me').alt=L.meAlt[i];
+  document.getElementById('idx').innerHTML=W.map((w,n)=>{const z=zh?(Z[w.s]||{}):{};const t=z.t||w.t,d=z.d||w.d;
+    return `<li><a href="case.html#${w.s}"><span class="n">${String(n+1).padStart(2,'0')}</span><h3>${t}</h3><span class="d">${d}</span><span class="y">${w.y}</span><div class="pv"><img src="img/${w.s}/00.jpg" alt="${t}" loading="lazy"${w.pos?` style="object-position:${w.pos}"`:""}></div></a></li>`}).join('');
+  document.getElementById('cards').innerHTML=C.map(c=>`<div class="${c.c}${c.ph?' hp':''}"><strong>${c.n}</strong><span>${c.t}</span>${c.ph?`<i class="ph" style="background-image:url('${c.ph}')"><b class="bd"><img src="${c.lg}" alt="${c.la}"${c.lh?` style="height:${c.lh}px"`:''}></b></i>`:''}${c.url?`<a class="cl" href="${c.url}" target="_blank" rel="noopener" aria-label="Research publications on Google Scholar"></a>`:''}</div>`).join('');
+  document.getElementById('xp').innerHTML=X.map(x=>`<li>${x[i]}<span>${(zh&&x[3])||x[2]}</span></li>`).join('');
+  document.getElementById('ed').innerHTML=E.map(x=>`<li>${x[i]}<span>${x[2]}</span></li>`).join('');
+  document.title=zh?'Lois Yi 作品集':'Lois Yi portfolio';
+}
+render();SITE.onLang.push(render);
+document.getElementById('cards').addEventListener('click',e=>{const c=e.target.closest('.hp');if(c&&matchMedia('(hover: none)').matches)c.classList.toggle('on')});
+}
+</script>
+</body>
+</html>
