@@ -73,7 +73,7 @@ h2{font-size:clamp(34px,4.2vw,56px)}
 .ab p{font-size:clamp(20px,2vw,26px);line-height:1.3;margin:0 0 28px;max-width:30ch}
 .ab ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .ab li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
-.ab li span{color:var(--mute);white-space:nowrap}
+.ab li span{color:var(--mute);white-space:nowrap;flex:none;text-align:right}.ab li{text-wrap:wrap}.ab li b{font-weight:inherit;min-width:0;flex:1;text-wrap:pretty}
 .sklab{margin-top:clamp(48px,6vw,80px)}.sk{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);border-top:1px solid var(--line);padding-top:20px}.sk p{margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.6}
 @media(max-width:520px){.sk{grid-template-columns:1fr 1fr}}
 .abh{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:.02em;margin:0 0 10px}.ab ul+.abh{margin-top:24px}
@@ -162,8 +162,8 @@ function render(){setTimeout(()=>SITE.nohy&&SITE.nohy(),0);
   document.getElementById('idx').innerHTML=W.map((w,n)=>{const z=zh?(Z[w.s]||{}):{};const t=z.t||w.t,d=z.d||w.d;
     return `<li><a href="${w.s}/"><span class="n">${String(n+1).padStart(2,'0')}</span><h3>${t}</h3><span class="d">${d}</span><span class="y">${w.y}</span><div class="pv"><img src="img/${w.s}/00.jpg" alt="${t}" loading="lazy"${w.pos?` style="object-position:${w.pos}"`:""}></div></a></li>`}).join('');
   document.getElementById('cards').innerHTML=C.map(c=>`<div class="${c.c}${c.ph?' hp':''}"><strong>${c.n}</strong><span>${c.t}</span>${c.ph?`<i class="ph" style="background-image:url('${c.ph}')"><b class="bd"><img src="${c.lg}" alt="${c.la}"${c.lh?` style="height:${c.lh}px"`:''}></b></i>`:''}${c.url?`<a class="cl" href="${c.url}" target="_blank" rel="noopener" aria-label="Research publications on Google Scholar"></a>`:''}</div>`).join('');
-  document.getElementById('xp').innerHTML=X.map(x=>`<li>${x[i]}<span>${(zh&&x[3])||x[2]}</span></li>`).join('');
-  document.getElementById('ed').innerHTML=E.map(x=>`<li>${x[i]}<span>${x[2]}</span></li>`).join('');
+  document.getElementById('xp').innerHTML=X.map(x=>`<li><b>${x[i]}</b><span>${(zh&&x[3])||x[2]}</span></li>`).join('');
+  document.getElementById('ed').innerHTML=E.map(x=>`<li><b>${x[i]}</b><span>${x[2]}</span></li>`).join('');
   document.title=zh?'Lois Yi 作品集':'Lois Yi portfolio';
 }
 render();SITE.onLang.push(render);SITE.nohy&&SITE.nohy();
