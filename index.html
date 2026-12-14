@@ -168,7 +168,7 @@ function render(){setTimeout(()=>SITE.nohy&&SITE.nohy(),0);
 }
 render();SITE.onLang.push(render);SITE.nohy&&SITE.nohy();
 document.getElementById('cards').addEventListener('click',e=>{const c=e.target.closest('.hp');if(c&&matchMedia('(hover: none)').matches)c.classList.toggle('on')});
-if(matchMedia('(hover: none)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-50% 0px -50% 0px',threshold:0});const ob=()=>document.querySelectorAll('#cards .hp').forEach(c=>io.observe(c));ob();SITE.onLang.push(()=>setTimeout(ob,0));}
+if(matchMedia('(hover: none)').matches){let tk=0;const chk=()=>{tk=0;const m=innerHeight/2;document.querySelectorAll('#cards .hp').forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle('on',r.top<=m&&r.bottom>=m)})};const q=()=>{if(!tk)tk=requestAnimationFrame(chk)};addEventListener('scroll',q,{passive:true});document.addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);chk();SITE.onLang.push(()=>setTimeout(chk,0));}
 }
 </script>
 </body>
