@@ -96,7 +96,7 @@ function show(keep){
     <div class="hero"><img src="${src(0)}" alt="${esc(p.t)}"></div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="g">
-    <div class="facts"><div><span>${L.year}</span>${esc(p.y)}</div><div><span>${L.who}</span>${esc(p.who)}</div><div><span>${L.role}</span>${esc(p.role)}</div><div><span>${L.k}</span>${esc(p.k)}</div></div>
+    <div class="facts"><div><span>${L.year}</span>${esc(p.y)}</div><div><span>${p.wl||L.who}</span>${esc(p.who)}</div><div><span>${L.role}</span>${esc(p.role)}</div><div><span>${L.k}</span>${esc(p.k)}</div></div>
     <div class="story"><span class="k">${L.ov}</span><div><p>${esc(p.p)}</p>${p.ref?`<p class="ref">${esc(p.ref)}</p>`:''}${p.ok?'':`<p class="note">${L.note}</p>`}</div></div>
   </div></section>
   <section class="band" style="padding-top:0"><div class="g gal">${first}${gal}</div></section>

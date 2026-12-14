@@ -44,6 +44,7 @@ nav .cta{background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:99
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .hero h1{font-size:clamp(76px,15vw,220px);letter-spacing:-.02em;word-spacing:.04em;font-kerning:none;font-feature-settings:"kern" 0;line-height:.85;margin-top:28px}
 .hero .sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(48px,7vw,112px);margin-top:clamp(40px,5vw,72px);font-size:clamp(18px,1.7vw,22px);line-height:1.35}
+.sub2{display:block;margin:2px 0 4px;padding-left:14px;border-left:1px solid var(--line);color:var(--mute);font-size:.9em;line-height:1.5}
 .hero .sub p{margin:0}.hero .sub p+p{color:var(--mute);font-size:.78em;line-height:1.45}
 .heroimg{margin-top:clamp(56px,7vw,104px);border-radius:18px;overflow:hidden;aspect-ratio:16/8}
 .heroimg img{width:100%;height:100%;object-fit:cover}
@@ -136,7 +137,7 @@ const L={
  design:['Design','設計'],proto:['Prototyping','原型製作'],tools:['Tools','工具'],
  designL:['Industrial design<br>CMF<br>Sketching<br>Brand identity<br>Packaging','工業設計<br>CMF<br>手繪草圖<br>品牌識別<br>包裝設計'],
  protoL:['3D printing<br>Electronics (Arduino, ESP32)<br>Model making','3D 列印<br>電子（Arduino、ESP32）<br>模型製作'],
- toolsL:['Creo (PTC)<br>SolidWorks <span style="color:var(--mute)">(learning)</span><br>KeyShot<br>Adobe Suite<br>Affinity<br>Figma','Creo (PTC)<br>SolidWorks <span style="color:var(--mute)">（學習中）</span><br>KeyShot<br>Adobe Suite<br>Affinity<br>Figma'],
+ toolsL:['Creo (PTC)<br>SolidWorks <span style="color:var(--mute)">(learning)</span><br>KeyShot<br>Adobe Creative Cloud<span class="sub2">Photoshop<br>Illustrator<br>InDesign<br>Premiere Pro</span>Affinity<br>Figma','Creo (PTC)<br>SolidWorks <span style="color:var(--mute)">（學習中）</span><br>KeyShot<br>Adobe Suite<br>Affinity<br>Figma'],
  contact:['Contact','聯絡'],
  cth:['Let’s make something real.','一起把想法做出來。'],
  loc:['Adelaide, South Australia','南澳 阿德雷德'],
