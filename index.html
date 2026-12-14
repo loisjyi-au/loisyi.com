@@ -158,7 +158,7 @@ function render(){
   document.querySelectorAll('[data-k]').forEach(el=>{el.innerHTML=L[el.dataset.k][i]});
   document.getElementById('heroimg').alt=L.heroAlt[i];document.getElementById('me').alt=L.meAlt[i];
   document.getElementById('idx').innerHTML=W.map((w,n)=>{const z=zh?(Z[w.s]||{}):{};const t=z.t||w.t,d=z.d||w.d;
-    return `<li><a href="case.html#${w.s}"><span class="n">${String(n+1).padStart(2,'0')}</span><h3>${t}</h3><span class="d">${d}</span><span class="y">${w.y}</span><div class="pv"><img src="img/${w.s}/00.jpg" alt="${t}" loading="lazy"${w.pos?` style="object-position:${w.pos}"`:""}></div></a></li>`}).join('');
+    return `<li><a href="${w.s}/"><span class="n">${String(n+1).padStart(2,'0')}</span><h3>${t}</h3><span class="d">${d}</span><span class="y">${w.y}</span><div class="pv"><img src="img/${w.s}/00.jpg" alt="${t}" loading="lazy"${w.pos?` style="object-position:${w.pos}"`:""}></div></a></li>`}).join('');
   document.getElementById('cards').innerHTML=C.map(c=>`<div class="${c.c}${c.ph?' hp':''}"><strong>${c.n}</strong><span>${c.t}</span>${c.ph?`<i class="ph" style="background-image:url('${c.ph}')"><b class="bd"><img src="${c.lg}" alt="${c.la}"${c.lh?` style="height:${c.lh}px"`:''}></b></i>`:''}${c.url?`<a class="cl" href="${c.url}" target="_blank" rel="noopener" aria-label="Research publications on Google Scholar"></a>`:''}</div>`).join('');
   document.getElementById('xp').innerHTML=X.map(x=>`<li>${x[i]}<span>${(zh&&x[3])||x[2]}</span></li>`).join('');
   document.getElementById('ed').innerHTML=E.map(x=>`<li>${x[i]}<span>${x[2]}</span></li>`).join('');
