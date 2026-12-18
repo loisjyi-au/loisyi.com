@@ -99,9 +99,10 @@ function show(keep){
   const AR=(window.IMGAR||{})[p.s]||{},arOf=u=>AR[u.split('/').pop()]||1.5,WIDE=2.3;
   const segs=[];let cur=[];imgs.forEach((u,j)=>{if(starts.has(j+1)&&cur.length){segs.push(cur);cur=[]}cur.push({u,j,h:starts.get(j+1)})});if(cur.length)segs.push(cur);
   const fig=(it,lone)=>{const a=arOf(it.u);return `<figure style="${lone&&a<WIDE?`flex:0 1 auto;width:min(100%,calc(60vh*${a}));`:`flex:${a} 1 0%;`}aspect-ratio:${a}"><img src="${it.u}" alt="${esc(p.t)} ${L.img} ${it.j+2}" loading="lazy"></figure>`};
-  const gal=segs.map(sg=>{const rows=[];let buf=[];const SOLO=p.solo||[];sg.forEach(it=>{it.solo=SOLO.includes(it.j+1);if(it.solo||arOf(it.u)>=WIDE){if(buf.length){rows.push(buf);buf=[]}rows.push([it])}else{buf.push(it);if(buf.length===2){rows.push(buf);buf=[]}}});
+  const ORD=p.ord||[],oi=it=>{const k=ORD.indexOf(it.j+1);return k<0?1e3+it.j:k};
+  const gal=segs.map(sg=>{const H=sg[0].h;if(ORD.length)sg=sg.slice().sort((x,y)=>oi(x)-oi(y));const rows=[];let buf=[];const SOLO=p.solo||[];sg.forEach(it=>{it.solo=SOLO.includes(it.j+1);if(it.solo||arOf(it.u)>=WIDE){if(buf.length){rows.push(buf);buf=[]}rows.push([it])}else{buf.push(it);if(buf.length===2){rows.push(buf);buf=[]}}});
     if(buf.length){const last=rows[rows.length-1];if(last&&last.length===2)last.push(buf[0]);else rows.push(buf)}
-    return (sg[0].h?gh(sg[0].h):'')+rows.map(r=>`<div class="gr">${r.map(it=>fig(it,r.length===1&&!it.solo)).join('')}</div>`).join('')}).join('');
+    return (H?gh(H):'')+rows.map(r=>`<div class="gr">${r.map(it=>fig(it,r.length===1&&!it.solo)).join('')}</div>`).join('')}).join('');
   const first=(p.grp&&p.grp[0])?gh(p.grp[0],' style="margin-top:0"'):'';
   document.title=p.t+' · Lois Yi';
   document.getElementById('page').innerHTML=`
