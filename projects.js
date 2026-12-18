@@ -2,7 +2,7 @@ window.PROJECTS=[
  {s:'office-headset',ok:1,t:'Office Headset',pos:'50% 75%',k:'Product',y:'2022–23',n:8,grp:[['Proposal A · 2022',0],['Proposal B · 2023',5]],who:'Audio brand (freelance)',role:'Industrial design, CMF, rendering',
   d:'Selected design proposals for wireless office headsets',
   p:'Selected proposals from my ongoing work on wireless office headsets for long workdays of calls. Proposal A (2022) pairs a slim headband with a metal-ringed ear cup and a matching charging stand. Proposal B (2023) softens the form and adds a colour accent with a vertical charging dock. For each proposal I developed the form, the colour, material and finish options and the photoreal renders.'},
- {s:'open-ear',ok:1,t:'Open-Ear Earphone',k:'Product',y:'2023',n:6,who:'Audio brand (freelance)',role:'Industrial design, CMF, rendering',
+ {s:'open-ear',solo:[5],ok:1,t:'Open-Ear Earphone',k:'Product',y:'2023',n:6,who:'Audio brand (freelance)',role:'Industrial design, CMF, rendering',
   d:'Open-ear earbuds and charging case',
   p:'Earbuds that rest on the ear instead of sealing the canal, so the wearer still hears the world around them. The proposals explored the ear-hook shape, the case and the finishes, from matte PC/ABS to metal plating and anodised aluminium, each with a full CMF specification.'},
  {s:'gaming-headset',ok:1,t:'Gaming Headset',k:'Product',y:'2024',n:5,who:'Audio brand (freelance)',role:'Industrial design, CMF, rendering',
