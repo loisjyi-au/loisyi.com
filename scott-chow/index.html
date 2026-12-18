@@ -61,6 +61,12 @@ h1{font-size:clamp(56px,10vw,150px);margin:18px 0 0}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 @media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.story{grid-template-columns:1fr}.gal .gr{flex-direction:column}.gal .gr figure{flex:none!important;width:100%!important}nav a[href="./#work"]{display:none}}
 p,li,figcaption{text-wrap:pretty;hyphens:manual}h1,h2,h3{text-wrap:balance}
+.gal img,.hero img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(12,12,12,.94);display:none;align-items:center;justify-content:center}.lb.on{display:flex}
+.lb img{max-width:94vw;max-height:90vh;object-fit:contain;border-radius:6px;cursor:zoom-out}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:99px;width:44px;height:44px;font-size:22px;line-height:44px;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.24)}.lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%;margin-top:-22px}.lb .nx{right:18px;top:50%;margin-top:-22px}
+.lb .ct{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.6);font-size:13px}
 </style>
 <script data-goatcounter="https://loisyi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -90,9 +96,9 @@ function show(keep){
   const imgs=Array.from({length:p.n-1},(_,j)=>src(j+1));
   const starts=new Map((p.grp||[]).filter(g=>g[1]>0).map(g=>[g[1],g]));
   const gh=(g,st)=>`<h3 class="gh"${st||''}>${esc(g[0])}</h3>`+(g[2]?`<p class="gd">${esc(g[2])}</p>`:'');
-  const AR=(window.IMGAR||{})[p.s]||{},arOf=u=>AR[u.split('/').pop()]||1.5,WIDE=1.05;
+  const AR=(window.IMGAR||{})[p.s]||{},arOf=u=>AR[u.split('/').pop()]||1.5,WIDE=2.3;
   const segs=[];let cur=[];imgs.forEach((u,j)=>{if(starts.has(j+1)&&cur.length){segs.push(cur);cur=[]}cur.push({u,j,h:starts.get(j+1)})});if(cur.length)segs.push(cur);
-  const fig=(it,lone)=>{const a=arOf(it.u);return `<figure style="${lone&&a<WIDE?`flex:0 1 auto;width:min(100%,calc(70vh*${a}));`:`flex:${a} 1 0%;`}aspect-ratio:${a}"><img src="${it.u}" alt="${esc(p.t)} ${L.img} ${it.j+2}" loading="lazy"></figure>`};
+  const fig=(it,lone)=>{const a=arOf(it.u);return `<figure style="${lone&&a<WIDE?`flex:0 1 auto;width:min(100%,calc(60vh*${a}));`:`flex:${a} 1 0%;`}aspect-ratio:${a}"><img src="${it.u}" alt="${esc(p.t)} ${L.img} ${it.j+2}" loading="lazy"></figure>`};
   const gal=segs.map(sg=>{const rows=[];let buf=[];sg.forEach(it=>{if(arOf(it.u)>=WIDE){if(buf.length){rows.push(buf);buf=[]}rows.push([it])}else{buf.push(it);if(buf.length===2){rows.push(buf);buf=[]}}});
     if(buf.length){const last=rows[rows.length-1];if(last&&last.length===2)last.push(buf[0]);else rows.push(buf)}
     return (sg[0].h?gh(sg[0].h):'')+rows.map(r=>`<div class="gr">${r.map(it=>fig(it,r.length===1)).join('')}</div>`).join('')}).join('');
@@ -117,5 +123,16 @@ function show(keep){
 show();SITE.onLang.push(()=>show(true));
 }
 </script>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button><div class="ct"></div></div>
+<script>(function(){const lb=document.getElementById('lb'),im=lb.querySelector('img'),ct=lb.querySelector('.ct');let L=[],i=0;
+const show=()=>{im.src=L[i].src;im.alt=L[i].alt;ct.textContent=(i+1)+' / '+L.length};
+const open=el=>{L=[...document.querySelectorAll('.hero img,.gal img')];i=L.indexOf(el);show();lb.classList.add('on');document.body.style.overflow='hidden'};
+const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+const go=d=>{i=(i+d+L.length)%L.length;show()};
+document.addEventListener('click',e=>{const t=e.target;if(t.matches&&t.matches('.hero img,.gal img'))open(t)});
+lb.addEventListener('click',e=>{if(e.target.closest('.pv'))go(-1);else if(e.target.closest('.nx'))go(1);else close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){e.preventDefault();go(dx<0?1:-1)}});
+})();</script>
 </body>
 </html>
