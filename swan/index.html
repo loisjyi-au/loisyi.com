@@ -49,17 +49,17 @@ h1{font-size:clamp(56px,10vw,150px);margin:18px 0 0}
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;margin-top:clamp(56px,7vw,104px)}
 .story p{margin:0;font-size:clamp(18px,1.6vw,21px);max-width:56ch}
 .story .ref{margin-top:20px;font-size:15px;color:var(--mute)}
-.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gal{display:block}.gal .gr{display:flex;gap:16px;margin-bottom:16px;justify-content:center}
 .gal figure{margin:0;border-radius:14px;overflow:hidden;background:var(--card)}
 .gal figure.w{grid-column:1/-1}
 .gd{grid-column:1/-1;max-width:62ch;color:var(--mute,#6b6b6b);font-size:16px;line-height:1.6;margin:0 0 16px}
 .gh{grid-column:1/-1;font-weight:500;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em;margin:56px 0 8px;border-top:1px solid var(--line);padding-top:24px}
-.gal figure{display:flex;align-items:center}.gal img{width:100%;height:100%;object-fit:contain;display:block}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
 .next{display:flex;justify-content:space-between;align-items:end;gap:20px;border-top:1px solid var(--line);padding-top:28px}
 .next h2{font-size:clamp(40px,6vw,88px)}
 .next:hover h2{color:var(--acc)}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
-@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.story{grid-template-columns:1fr}.gal{grid-template-columns:1fr}nav a[href="./#work"]{display:none}}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.story{grid-template-columns:1fr}.gal .gr{flex-direction:column}.gal .gr figure{flex:none!important;width:100%!important}nav a[href="./#work"]{display:none}}
 p,li,figcaption{text-wrap:pretty;hyphens:manual}h1,h2,h3{text-wrap:balance}
 </style>
 <script data-goatcounter="https://loisyi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -68,7 +68,7 @@ p,li,figcaption{text-wrap:pretty;hyphens:manual}h1,h2,h3{text-wrap:balance}
 <nav><a class="me" href="./">Lois Yi</a><a href="./#work" data-ui="work">Work</a><a href="./#about" data-ui="about">About</a><button type="button" class="nb" id="themeBtn"></button><a class="cta" href="./#contact" data-ui="contact">Contact</a></nav>
 <main id="page"><p class="band top">Loading…</p></main>
 <script>window.CASE_SLUG="swan"</script>
-<script src="projects.js"></script>
+<script src="projects.js"></script><script src="img-sizes.js"></script>
 
 <script>
 {
@@ -90,7 +90,12 @@ function show(keep){
   const imgs=Array.from({length:p.n-1},(_,j)=>src(j+1));
   const starts=new Map((p.grp||[]).filter(g=>g[1]>0).map(g=>[g[1],g]));
   const gh=(g,st)=>`<h3 class="gh"${st||''}>${esc(g[0])}</h3>`+(g[2]?`<p class="gd">${esc(g[2])}</p>`:'');
-  const gal=imgs.map((s,j)=>(starts.has(j+1)?gh(starts.get(j+1)):'')+`<figure class="${j%3===0?'w':''}"><img src="${s}" alt="${esc(p.t)} ${L.img} ${j+2}" loading="lazy"></figure>`).join('');
+  const AR=(window.IMGAR||{})[p.s]||{},arOf=u=>AR[u.split('/').pop()]||1.5,WIDE=2.3;
+  const segs=[];let cur=[];imgs.forEach((u,j)=>{if(starts.has(j+1)&&cur.length){segs.push(cur);cur=[]}cur.push({u,j,h:starts.get(j+1)})});if(cur.length)segs.push(cur);
+  const fig=(it,lone)=>{const a=arOf(it.u);return `<figure style="${lone&&a<WIDE?`flex:0 1 auto;width:min(100%,calc(60vh*${a}));`:`flex:${a} 1 0%;`}aspect-ratio:${a}"><img src="${it.u}" alt="${esc(p.t)} ${L.img} ${it.j+2}" loading="lazy"></figure>`};
+  const gal=segs.map(sg=>{const rows=[];let buf=[];sg.forEach(it=>{if(arOf(it.u)>=WIDE){if(buf.length){rows.push(buf);buf=[]}rows.push([it])}else{buf.push(it);if(buf.length===2){rows.push(buf);buf=[]}}});
+    if(buf.length){const last=rows[rows.length-1];if(last&&last.length===2)last.push(buf[0]);else rows.push(buf)}
+    return (sg[0].h?gh(sg[0].h):'')+rows.map(r=>`<div class="gr">${r.map(it=>fig(it,r.length===1)).join('')}</div>`).join('')}).join('');
   const first=(p.grp&&p.grp[0])?gh(p.grp[0],' style="margin-top:0"'):'';
   document.title=p.t+' · Lois Yi';
   document.getElementById('page').innerHTML=`
