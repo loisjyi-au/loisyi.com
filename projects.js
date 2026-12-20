@@ -39,7 +39,7 @@ window.PROJECTS=[
        ['Mounting and electronics',10,'Two strap designs were tested, a ring and an adjustable clip. The final strap is cast silicone in a laser-cut mould, stitched to an elastic band. Inside are a Particle Photon, four NeoPixel LEDs, a vibration motor and a button. The housing was 3D printed in black to stop light leaking, and the electronics were tested on a used steering wheel.'],
        ['Simulator test ride',16,'A real car seat and dashboard, a Raspberry Pi running the video and ROOD-Snap as the controller. 20 participants tried it, and many became aware of the roadkill issue for the first time.']],
   ref:'Yi, J. L. and Khot, R. A. ROOD: Unpacking the Design and the Making of a RoadKill Alert System. TEI ’20.'},
- {s:'air-monitor',ok:1,t:'Air Monitor',k:'Product',y:'2017',n:22,who:'Acer',role:'Industrial design',
+ {s:'air-monitor',ok:1,t:'Air Monitor',k:'Product',y:'2016–17',n:22,who:'Acer',role:'Industrial design',
   d:'Indoor air quality sensor · Good Design Award 2017',
   p:'An air monitor that keeps the home safe by tracking six indoor air quality indexes, including PM2.5, PM10 and CO2. A soft square form with a light ring shows air quality at a glance. Awarded the Good Design Award in 2017.',
   grp:[['Sketches and two directions',0,'From a wall of sketches to two proposals: a dark sphere on a magnetic stand and a soft white square with a rhombus face. Acer chose the square.'],
