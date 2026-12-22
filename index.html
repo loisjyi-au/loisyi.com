@@ -49,9 +49,11 @@ nav .cta{background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:99
 .heroimg{margin-top:clamp(56px,7vw,104px);border-radius:18px;overflow:hidden;aspect-ratio:16/8}
 .heroimg img{width:100%;height:100%;object-fit:cover}
 h2{font-size:clamp(34px,4.2vw,56px)}
-.cat{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:4px;margin:-5px 0;padding:5px 0;cursor:pointer;transition:color .25s ease;text-decoration:underline 1px var(--line);text-underline-offset:.16em}
+.cat{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:4px;margin:-5px 0;padding:5px 0;cursor:pointer;transition:color .25s ease;text-decoration:underline 1px var(--mute);text-underline-offset:.16em}
+.cat sup{display:inline-block;font-size:.34em;letter-spacing:0;line-height:1;vertical-align:baseline;position:relative;top:-1.35em;margin-left:.3em}
+.more{margin-top:clamp(36px,4vw,56px);color:var(--mute)}
 #work{scroll-margin-top:112px}#workh{color:var(--mute)}.cat[aria-pressed=true]{color:var(--ink);text-decoration-color:transparent}.cat:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-@media(hover:hover){.cat[aria-pressed=false]:hover{color:var(--acc);text-decoration-color:currentColor}}
+@media(hover:hover){.cat:not([aria-pressed=true]):hover{color:var(--acc);text-decoration-color:currentColor}}
 .idx.sw{animation:sw .4s ease}@keyframes sw{from{opacity:0}}@media(prefers-reduced-motion:reduce){.idx.sw{animation:none}.cat{transition:none}}
 .idx{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
 .idx a{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr) 72px;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
@@ -106,7 +108,7 @@ p,li,figcaption,.cards span,.idx .d{text-wrap:pretty;hyphens:manual}h1,h2,h3,h4{
 </div></header>
 <section class="band" id="work" style="padding-top:0"><div class="g">
   <div class="lab" data-k="selected"></div>
-  <div class="body"><h2 id="workh" data-k="workh"></h2><ul class="idx" id="idx"></ul></div>
+  <div class="body"><h2 id="workh" data-k="workh"></h2><ul class="idx" id="idx"></ul><h2 class="more" id="more"></h2></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="g">
   <div class="lab" data-k="recog"></div>
@@ -163,13 +165,16 @@ const W=window.PROJECTS||[],Z=window.PROJECTS_ZH||{};
 // The words in the Work heading switch the list between categories (remembered for this visit).
 let cat='Product';try{const c=sessionStorage.getItem('cat');if(W.some(w=>w.k===c))cat=c}catch(e){}
 function paintCat(){
-  document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
+  document.querySelectorAll('#workh .cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
   document.querySelectorAll('#idx>li').forEach(li=>{li.hidden=li.dataset.cat!==cat});
+  // after the last row, offer the other two categories to visitors who only scroll
+  document.getElementById('more').innerHTML='See also '+[...document.querySelectorAll('#workh .cat:not([aria-pressed=true])')].map(b=>`<button type="button" class="cat" data-cat="${b.dataset.cat}">${b.innerHTML}</button>`).join(' and ');
 }
-document.getElementById('workh').addEventListener('click',e=>{
-  const b=e.target.closest('.cat');if(!b||b.dataset.cat===cat)return;
+document.getElementById('work').addEventListener('click',e=>{
+  const b=e.target.closest('.cat');if(!b||b.dataset.cat===cat)return;const low=!!b.closest('#more');
   cat=b.dataset.cat;try{sessionStorage.setItem('cat',cat)}catch(e){}
   paintCat();const x=document.getElementById('idx');x.classList.remove('sw');void x.offsetWidth;x.classList.add('sw');
+  if(low){document.querySelector('#workh .cat[aria-pressed=true]').focus({preventScroll:true});document.getElementById('work').scrollIntoView()}
 });
 function render(){setTimeout(()=>SITE.nohy&&SITE.nohy(),0);
   const zh=SITE.lang==='zh',i=zh?1:0;
@@ -177,6 +182,7 @@ function render(){setTimeout(()=>SITE.nohy&&SITE.nohy(),0);
   document.getElementById('heroimg').alt=L.heroAlt[i];document.getElementById('me').alt=L.meAlt[i];
   const num={};document.getElementById('idx').innerHTML=W.map(w=>{const n=num[w.k]=(num[w.k]||0)+1;const z=zh?(Z[w.s]||{}):{};const t=z.t||w.t,d=z.d||w.d;
     return `<li data-cat="${w.k}"><a href="${w.s}/"><span class="n">${String(n).padStart(2,'0')}</span><h3>${t}</h3><span class="d">${d}</span><span class="y">${w.y}</span><div class="pv"><img src="img/${w.s}/00.jpg" alt="${t}" loading="lazy"${w.pos?` style="object-position:${w.pos}"`:""}></div></a></li>`}).join('');
+  document.querySelectorAll('#workh .cat').forEach(b=>b.insertAdjacentHTML('beforeend',`<sup>${num[b.dataset.cat]}</sup>`));
   paintCat();
   document.getElementById('cards').innerHTML=C.map(c=>`<div class="${c.c}${c.ph?' hp':''}"><strong>${c.n}</strong><span>${c.t}</span>${c.ph?`<i class="ph" style="background-image:url('${c.ph}')"><b class="bd"><img src="${c.lg}" alt="${c.la}"${c.lh?` style="height:${c.lh}px"`:''}></b></i>`:''}${c.url?`<a class="cl" href="${c.url}" target="_blank" rel="noopener" aria-label="Research publications on Google Scholar"></a>`:''}</div>`).join('');
   document.getElementById('xp').innerHTML=X.map(x=>`<li><b>${x[i]}</b><span>${(zh&&x[3])||x[2]}</span></li>`).join('');
