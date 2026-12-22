@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <title>Lois Yi · Multidisciplinary designer, Adelaide</title>
-<meta name="claude:search" content="Editorial-style homepage direction for a designer portfolio. A warm off-white page with a floating frosted-glass menu, on a twelve-column grid with small grey labels on the left, a huge name, project index rows that reveal an image, and rounded cards for awards and facts, like a printed portfolio or a pitch deck.">
+<meta name="claude:search" content="Editorial-style homepage direction for a designer portfolio. A warm off-white page with a floating frosted-glass menu, on a twelve-column grid with small grey labels on the left, a huge name, a heading whose words switch the project list between Product, Research and Brand, index rows that reveal an image, and rounded cards for awards and facts, like a printed portfolio or a pitch deck.">
 <script src="site.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -49,6 +49,10 @@ nav .cta{background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:99
 .heroimg{margin-top:clamp(56px,7vw,104px);border-radius:18px;overflow:hidden;aspect-ratio:16/8}
 .heroimg img{width:100%;height:100%;object-fit:cover}
 h2{font-size:clamp(34px,4.2vw,56px)}
+.cat{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:4px;margin:-5px 0;padding:5px 0;cursor:pointer;transition:color .25s ease;text-decoration:underline 1px var(--line);text-underline-offset:.16em}
+#work{scroll-margin-top:112px}#workh{color:var(--mute)}.cat[aria-pressed=true]{color:var(--ink);text-decoration-color:transparent}.cat:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(hover:hover){.cat[aria-pressed=false]:hover{color:var(--acc);text-decoration-color:currentColor}}
+.idx.sw{animation:sw .4s ease}@keyframes sw{from{opacity:0}}@media(prefers-reduced-motion:reduce){.idx.sw{animation:none}.cat{transition:none}}
 .idx{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
 .idx a{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr) 72px;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
 .idx .n{color:var(--mute);font-size:14px}
@@ -102,7 +106,7 @@ p,li,figcaption,.cards span,.idx .d{text-wrap:pretty;hyphens:manual}h1,h2,h3,h4{
 </div></header>
 <section class="band" id="work" style="padding-top:0"><div class="g">
   <div class="lab" data-k="selected"></div>
-  <div class="body"><h2 data-k="workh"></h2><ul class="idx" id="idx"></ul></div>
+  <div class="body"><h2 id="workh" data-k="workh"></h2><ul class="idx" id="idx"></ul></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="g">
   <div class="lab" data-k="recog"></div>
@@ -132,7 +136,7 @@ const L={
  sub1:['Multidisciplinary designer working across industrial design, interactive prototypes and brand identity. I take ideas from research and sketches to renders, working models and production-ready design.','跨領域設計師，工作橫跨工業設計、互動原型與品牌識別。我把想法從研究和草圖，一路發展成渲染圖、可實際運作的模型，以及可量產的設計。'],
  sub2:['From consumer electronics to design research,<br> now based in Adelaide, AU.','在台北做消費性電子產品，在 RMIT 做設計研究，現在於阿德雷德從事產品與品牌設計。'],
  selected:['Selected work','精選作品'],
- workh:['Product, Research and Brand','產品、研究與品牌'],
+ workh:['<button type="button" class="cat" data-cat="Product">Product</button>, <button type="button" class="cat" data-cat="Research">Research</button> and <button type="button" class="cat" data-cat="Brand">Brand</button>','<button type="button" class="cat" data-cat="Product">產品</button>、<button type="button" class="cat" data-cat="Research">研究</button>與<button type="button" class="cat" data-cat="Brand">品牌</button>'],
  recog:['Recognition','獎項與成果'],
  about:['About','關於我'],
  abp:['Born in Taiwan, based in Adelaide. 15+ years across consumer electronics, design research and brand.','來自台灣，現居阿德雷德。超過 15 年的消費性電子、設計研究與品牌經驗。'],
@@ -156,12 +160,24 @@ const C=[
 const X=[['Freelance industrial and brand designer','自由接案工業與品牌設計師','2015–now','2015–至今'],['.01 Design, multidisciplinary designer','.01 Design，跨領域設計師','2022–23'],['RMIT University, research assistant','RMIT 大學，研究助理','2019–22'],['Wistron, senior product designer','緯創資通，資深產品設計師','2010–15'],['Frontpoint Design','Frontpoint Design','2008–10']];
 const E=[['RMIT University, Master of Design Innovation and Technology','RMIT 大學，設計創新與科技碩士','2017–18'],['Shih Chien University, BA Industrial Design','實踐大學，工業產品設計學系學士','2004–08']];
 const W=window.PROJECTS||[],Z=window.PROJECTS_ZH||{};
+// The words in the Work heading switch the list between categories (remembered for this visit).
+let cat='Product';try{const c=sessionStorage.getItem('cat');if(W.some(w=>w.k===c))cat=c}catch(e){}
+function paintCat(){
+  document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
+  document.querySelectorAll('#idx>li').forEach(li=>{li.hidden=li.dataset.cat!==cat});
+}
+document.getElementById('workh').addEventListener('click',e=>{
+  const b=e.target.closest('.cat');if(!b||b.dataset.cat===cat)return;
+  cat=b.dataset.cat;try{sessionStorage.setItem('cat',cat)}catch(e){}
+  paintCat();const x=document.getElementById('idx');x.classList.remove('sw');void x.offsetWidth;x.classList.add('sw');
+});
 function render(){setTimeout(()=>SITE.nohy&&SITE.nohy(),0);
   const zh=SITE.lang==='zh',i=zh?1:0;
   document.querySelectorAll('[data-k]').forEach(el=>{el.innerHTML=L[el.dataset.k][i]});
   document.getElementById('heroimg').alt=L.heroAlt[i];document.getElementById('me').alt=L.meAlt[i];
-  document.getElementById('idx').innerHTML=W.map((w,n)=>{const z=zh?(Z[w.s]||{}):{};const t=z.t||w.t,d=z.d||w.d;
-    return `<li><a href="${w.s}/"><span class="n">${String(n+1).padStart(2,'0')}</span><h3>${t}</h3><span class="d">${d}</span><span class="y">${w.y}</span><div class="pv"><img src="img/${w.s}/00.jpg" alt="${t}" loading="lazy"${w.pos?` style="object-position:${w.pos}"`:""}></div></a></li>`}).join('');
+  const num={};document.getElementById('idx').innerHTML=W.map(w=>{const n=num[w.k]=(num[w.k]||0)+1;const z=zh?(Z[w.s]||{}):{};const t=z.t||w.t,d=z.d||w.d;
+    return `<li data-cat="${w.k}"><a href="${w.s}/"><span class="n">${String(n).padStart(2,'0')}</span><h3>${t}</h3><span class="d">${d}</span><span class="y">${w.y}</span><div class="pv"><img src="img/${w.s}/00.jpg" alt="${t}" loading="lazy"${w.pos?` style="object-position:${w.pos}"`:""}></div></a></li>`}).join('');
+  paintCat();
   document.getElementById('cards').innerHTML=C.map(c=>`<div class="${c.c}${c.ph?' hp':''}"><strong>${c.n}</strong><span>${c.t}</span>${c.ph?`<i class="ph" style="background-image:url('${c.ph}')"><b class="bd"><img src="${c.lg}" alt="${c.la}"${c.lh?` style="height:${c.lh}px"`:''}></b></i>`:''}${c.url?`<a class="cl" href="${c.url}" target="_blank" rel="noopener" aria-label="Research publications on Google Scholar"></a>`:''}</div>`).join('');
   document.getElementById('xp').innerHTML=X.map(x=>`<li><b>${x[i]}</b><span>${(zh&&x[3])||x[2]}</span></li>`).join('');
   document.getElementById('ed').innerHTML=E.map(x=>`<li><b>${x[i]}</b><span>${x[2]}</span></li>`).join('');
