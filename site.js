@@ -54,5 +54,8 @@
     // tidy URL: drop old ?theme= / ?lang= params and a bare trailing #
     try{if(location.search||location.href.endsWith('#'))history.replaceState(null,'',location.pathname.replace(/index\.html$/,'')+(location.hash.length>1?location.hash:''))}catch(e){}
     paintNav();
+    // case pages: going back to the homepage opens the category of the last case read
+    const c=window.CASE_SLUG&&(window.PROJECTS||[]).find(p=>p.s===window.CASE_SLUG);
+    if(c)try{sessionStorage.setItem('cat',c.k)}catch(e){}
   });
 })();
