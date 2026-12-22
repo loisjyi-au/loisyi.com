@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <title>Lois Yi · Multidisciplinary designer, Adelaide</title>
-<meta name="claude:search" content="Editorial-style homepage direction for a designer portfolio. A warm off-white page with a floating frosted-glass menu, on a twelve-column grid with small grey labels on the left, a huge name, a heading whose words switch the project list between Product, Research and Brand, index rows that reveal an image, and rounded cards for awards and facts, like a printed portfolio or a pitch deck.">
+<meta name="claude:search" content="Editorial-style homepage direction for a designer portfolio. A warm off-white page with a floating frosted-glass menu, on a twelve-column grid with small grey labels on the left, a huge name, category words beside the list that switch the project list between Product, Research and Brand, index rows that reveal an image, and rounded cards for awards and facts, like a printed portfolio or a pitch deck.">
 <script src="site.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -52,7 +52,11 @@ h2{font-size:clamp(34px,4.2vw,56px)}
 .cat{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:4px;margin:-5px 0;padding:5px 0;cursor:pointer;transition:color .25s ease;text-decoration:underline 1px var(--mute);text-underline-offset:.16em}
 .cat sup{display:inline-block;font-size:.34em;letter-spacing:0;line-height:1;vertical-align:baseline;position:relative;top:-1.35em;margin-left:.3em}
 .more{margin-top:clamp(36px,4vw,56px);color:var(--mute)}
-#work{scroll-margin-top:112px}#workh{color:var(--mute)}.cat[aria-pressed=true]{color:var(--ink);text-decoration-color:transparent}.cat:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#work{scroll-margin-top:112px}/* category words sit under "Selected work" and stay in view while the list scrolls */
+.side{position:sticky;top:112px}#workh{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:20px;font-size:clamp(24px,2.4vw,32px);color:var(--mute)}#work .idx{margin-top:0}
+@media(min-width:861px){.more{display:none}}
+@media(max-width:860px){.side{position:static}#workh{flex-flow:row wrap;gap:12px 20px;font-size:clamp(23px,6.6vw,32px);margin-top:16px}#work .idx{margin-top:12px}}
+.cat[aria-pressed=true]{color:var(--ink);text-decoration-color:transparent}.cat:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(hover:hover){.cat:not([aria-pressed=true]):hover{color:var(--acc);text-decoration-color:currentColor}}
 .idx.sw{animation:sw .4s ease}@keyframes sw{from{opacity:0}}@media(prefers-reduced-motion:reduce){.idx.sw{animation:none}.cat{transition:none}}
 .idx{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -107,8 +111,8 @@ p,li,figcaption,.cards span,.idx .d{text-wrap:pretty;hyphens:manual}h1,h2,h3,h4{
   <div class="heroimg" style="grid-column:1/-1"><img id="heroimg" src="img/hero.jpg" alt="Over-ear headphones in white and graphite, designed by Lois Yi"></div>
 </div></header>
 <section class="band" id="work" style="padding-top:0"><div class="g">
-  <div class="lab" data-k="selected"></div>
-  <div class="body"><h2 id="workh" data-k="workh"></h2><ul class="idx" id="idx"></ul><h2 class="more" id="more"></h2></div>
+  <div class="lab"><div class="side"><span data-k="selected"></span><h2 id="workh" data-k="workh"></h2></div></div>
+  <div class="body"><ul class="idx" id="idx"></ul><h2 class="more" id="more"></h2></div>
 </div></section>
 <section class="band" style="padding-top:0"><div class="g">
   <div class="lab" data-k="recog"></div>
@@ -138,7 +142,7 @@ const L={
  sub1:['Multidisciplinary designer working across industrial design, interactive prototypes and brand identity. I take ideas from research and sketches to renders, working models and production-ready design.','跨領域設計師，工作橫跨工業設計、互動原型與品牌識別。我把想法從研究和草圖，一路發展成渲染圖、可實際運作的模型，以及可量產的設計。'],
  sub2:['From consumer electronics to design research,<br> now based in Adelaide, AU.','在台北做消費性電子產品，在 RMIT 做設計研究，現在於阿德雷德從事產品與品牌設計。'],
  selected:['Selected work','精選作品'],
- workh:['<button type="button" class="cat" data-cat="Product">Product</button>, <button type="button" class="cat" data-cat="Research">Research</button> and <button type="button" class="cat" data-cat="Brand">Brand</button>','<button type="button" class="cat" data-cat="Product">產品</button>、<button type="button" class="cat" data-cat="Research">研究</button>與<button type="button" class="cat" data-cat="Brand">品牌</button>'],
+ workh:['<button type="button" class="cat" data-cat="Product">Product</button> <button type="button" class="cat" data-cat="Research">Research</button> <button type="button" class="cat" data-cat="Brand">Brand</button>','<button type="button" class="cat" data-cat="Product">產品</button> <button type="button" class="cat" data-cat="Research">研究</button> <button type="button" class="cat" data-cat="Brand">品牌</button>'],
  recog:['Recognition','獎項與成果'],
  about:['About','關於我'],
  abp:['Born in Taiwan, based in Adelaide. 15+ years across consumer electronics, design research and brand.','來自台灣，現居阿德雷德。超過 15 年的消費性電子、設計研究與品牌經驗。'],
@@ -174,7 +178,8 @@ document.getElementById('work').addEventListener('click',e=>{
   const b=e.target.closest('.cat');if(!b||b.dataset.cat===cat)return;const low=!!b.closest('#more');
   cat=b.dataset.cat;try{sessionStorage.setItem('cat',cat)}catch(e){}
   paintCat();const x=document.getElementById('idx');x.classList.remove('sw');void x.offsetWidth;x.classList.add('sw');
-  if(low){document.querySelector('#workh .cat[aria-pressed=true]').focus({preventScroll:true});document.getElementById('work').scrollIntoView()}
+  if(low)document.querySelector('#workh .cat[aria-pressed=true]').focus({preventScroll:true});
+  const w=document.getElementById('work');if(w.getBoundingClientRect().top<100)w.scrollIntoView(); // scrolled down: show the new list from its first row
 });
 function render(){setTimeout(()=>SITE.nohy&&SITE.nohy(),0);
   const zh=SITE.lang==='zh',i=zh?1:0;
