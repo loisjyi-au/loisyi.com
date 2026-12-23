@@ -1,3 +1,4 @@
+// hide:1 keeps a case out of the homepage list and "Next project"; its own page still opens by direct link.
 window.PROJECTS=[
  {s:'office-headset',ord:[1,2,3,4,6,7,5,8],solo:[5,8],ok:1,t:'Office Headset',pos:'50% 75%',k:'Product',y:'2022–23',n:9,grp:[['Proposal A · 2022',0],['Proposal B · 2023',5]],who:'Audio brand (freelance)',role:'Industrial design, CMF, rendering',
   d:'Selected design proposals for wireless office headsets',
@@ -5,7 +6,7 @@ window.PROJECTS=[
  {s:'open-ear',solo:[5],ok:1,t:'Open-Ear Earphone',k:'Product',y:'2023',n:6,who:'Audio brand (freelance)',role:'Industrial design, CMF, rendering',
   d:'Open-ear earbuds and charging case',
   p:'Earbuds that rest on the ear instead of sealing the canal, so the wearer still hears the world around them. The proposals explored the ear-hook shape, the case and the finishes, from matte PC/ABS to metal plating and anodised aluminium, each with a full CMF specification.'},
- {s:'gaming-headset',ok:1,t:'Gaming Headset',k:'Product',y:'2024',n:5,who:'Audio brand (freelance)',role:'Industrial design, CMF, rendering',
+ {s:'gaming-headset',hide:1,ok:1,t:'Gaming Headset',k:'Product',y:'2024',n:5,who:'Audio brand (freelance)',role:'Industrial design, CMF, rendering',
   d:'Gaming headset with lighting and desk stand',
   p:'A gaming headset designed for long sessions, with intuitive controls, a stable fit and lighting that suits a gaming desk. Shown here is the chosen proposal, with its CMF specification and the lineup of proposals it was selected from.'},
  {s:'moto-headset',ok:1,t:'Motorcycle Headset',pos:'50% 50%',k:'Product',y:'2024',n:6,who:'Audio brand (freelance)',role:'Industrial design, CMF, rendering',
@@ -20,7 +21,7 @@ window.PROJECTS=[
        ['CMF and details',13,'A polished translucent PC front painted white, a matte translucent middle frame for the light, and a PC+ABS rear cover with the same texture as the first Air Mentor. A light sensor was added late on a small top board, so the button moved to the front slope as a clear part painted white with the sensor window laser-etched out.'],
        ['Stand',15,'Stand options that clip to the rear cover. The chosen one was raised from 12 mm to 20.5 mm so the device stands steady.'],
        ['Final design',18]]},
- {s:'acer-smart-plug',ok:1,t:'Smart Plug',k:'Product',y:'2016–17',n:16,who:'Acer (freelance)',role:'Industrial design, CMF, ODM liaison',
+ {s:'acer-smart-plug',hide:1,ok:1,t:'Smart Plug',k:'Product',y:'2016–17',n:16,who:'Acer (freelance)',role:'Industrial design, CMF, ODM liaison',
   d:'Wi-Fi smart plug, developed with the ODM to tooling',
   p:'A Wi-Fi smart plug for Acer’s connected home range, designed to sit beside the Air Monitor. I worked with the ODM’s mechanical engineers from the first proposals to tooling. The housing was sized around their power board and Wi-Fi and Zigbee modules, the form was re-proportioned when the boards were re-arranged, and the colour, material and finish were specified part by part so the plug would match the Air Monitor on the shelf. US and EU versions shared one design language.',
   grp:[['Two directions',0,'Two proposals in September 2016, both with a soft rhombus face on a rounded square. Each came with callouts for colour, material and finish, and dimensions taken from the ODM’s board stack-up.'],
