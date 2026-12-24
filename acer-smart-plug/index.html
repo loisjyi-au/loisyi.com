@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://loisyi.com/acer-smart-plug/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Wi-Fi smart plug, developed with the ODM to tooling. A Wi-Fi smart plug for Acer’s connected home range, designed to sit beside the Air Monitor.">
@@ -91,7 +92,8 @@ function loc(p){
 function show(keep){
   const id=window.CASE_SLUG||location.hash.slice(1),L=LB[SITE.lang];
   let i=P.findIndex(p=>p.s===id); if(i<0)i=0;
-  const p=loc(P[i]),nx=loc(P[(i+1)%P.length]);
+  let j=i;do j=(j+1)%P.length;while(P[j].hide&&j!==i);
+  const p=loc(P[i]),nx=loc(P[j]);
   const src=n=>`img/${p.s}/${p.img[n]||String(n).padStart(2,'0')+'.jpg'}`;
   const imgs=Array.from({length:p.n-1},(_,j)=>src(j+1));
   const starts=new Map((p.grp||[]).filter(g=>g[1]>0).map(g=>[g[1],g]));
